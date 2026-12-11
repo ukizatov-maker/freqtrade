@@ -48,6 +48,7 @@ RUN pip install -e . --user --no-cache-dir \
   && mkdir /freqtrade/user_data/ \
   && freqtrade install-ui
 
+RUN printf '#!/bin/sh\nexec freqtrade trade --config /freqtrade/quant-config.json --strategy-path /freqtrade/quant_strategies --dry-run\n' > /home/ftuser/.local/bin/trade && chmod +x /home/ftuser/.local/bin/trade
 ENTRYPOINT ["freqtrade"]
 # Default to trade mode
 CMD [ "trade" ]
